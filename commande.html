@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Commande de Gâteaux - Amicale Algérienne</title>
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background: #fff8f3;
+    }
+    .carousel-container {
+      position: relative;
+      max-width: 900px;
+      margin: 2.5rem auto 3rem auto;
+      overflow: hidden;
+      border-radius: 18px;
+      box-shadow: 0 8px 32px rgba(204,0,0,0.12), 0 2px 8px rgba(0,0,0,0.08);
+      background: #fff;
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(.77,0,.18,1);
+    }
+    .carousel-item {
+      min-width: 100%;
+      box-sizing: border-box;
+      text-align: center;
+      padding: 2.5rem 1rem 2rem 1rem;
+      background: linear-gradient(120deg, #fff8f3 60%, #ffe5e0 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .carousel-item img {
+      max-width: 350px;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(204,0,0,0.10);
+      border: 3px solid #cc0000;
+      background: #fff;
+      cursor: pointer;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .carousel-item img:hover {
+      box-shadow: 0 0 0 6px #ff7e5f, 0 4px 16px rgba(204,0,0,0.18);
+      transform: scale(1.04);
+    }
+    .carousel-item h2 {
+      font-size: 2rem;
+      color: #cc0000;
+      margin-bottom: 0.7rem;
+      font-family: 'El Messiri', sans-serif;
+      letter-spacing: 1px;
+    }
+    .carousel-item p {
+      font-size: 1.1rem;
+      color: #444;
+      margin-bottom: 0.5rem;
+    }
+    .carousel-buttons {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .carousel-buttons button {
+      background: linear-gradient(120deg, #cc0000 60%, #ff7e5f 100%);
+      border: none;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+      padding: 0.7rem 1.2rem;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(204,0,0,0.15);
+      transition: background 0.3s, transform 0.2s;
+      pointer-events: all;
+    }
+    .carousel-buttons button:hover {
+      background: linear-gradient(120deg, #ff7e5f 60%, #cc0000 100%);
+      transform: scale(1.08);
+    }
+    .commande-cta {
+      text-align: center;
+      margin: 2.5rem 0 1.5rem 0;
+    }
+    .commande-cta h2 {
+      font-family: 'El Messiri', sans-serif;
+      color: #cc0000;
+      font-size: 2.2rem;
+      margin-bottom: 0.7rem;
+    }
+    .commande-cta p {
+      color: #444;
+      font-size: 1.15rem;
+      margin-bottom: 1.2rem;
+    }
+    @media (max-width: 600px) {
+      .carousel-container {
+        max-width: 98vw;
+        border-radius: 8px;
+      }
+      .carousel-item img {
+        max-width: 95vw;
+      }
+      .carousel-item h2 {
+        font-size: 1.3rem;
+      }
+      .commande-cta h2 {
+        font-size: 1.3rem;
+      }
+    }
+    /* Lightbox styles */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.85);
+      justify-content: center;
+      align-items: center;
+    }
+    .lightbox-content {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      background: #fff;
+      display: block;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      color: #fff;
+      font-size: 3rem;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 1100;
+      transition: color 0.2s;
+    }
+    .lightbox-close:hover {
+      color: #00ff99;
+    }
+  </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+               <div class="logo-text" style="display: flex; align-items: center; gap: 10px;">
+                <img src="images/logo.jpeg" alt="Logo Amicale Algérienne" class="logo-image" style="height: 60px; width: auto;">
+                <div>
+                <span class="text-dark">AMICALE</span>
+                <span class="text-green">ALGÉRIENNE</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="gateaux.html" class="active">Gâteaux</a></li>
+                 <li><a href="plats.html">Plats</a></li>
+                <li><a href="cours-arabe.html">Cours d'Arabe</a></li>
+                <li><a href="cours-sport.html">Cours de Sport</a></li>
+                <li><a href="historique.html">Historique</a></li>
+            </ul>
+            <button class="menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main style="padding: 2rem 1rem; max-width: 1200px; margin: 0 auto;">
+        <h1 style="text-align: center; margin-bottom: 2rem; font-size: 2.5rem; font-family: 'El Messiri', sans-serif; color: #cc0000; letter-spacing: 1px;">Commandes Disponibles</h1>
+        <div class="carousel-container">
+          <div class="carousel-track" id="carouselTrack">
+            <div class="carousel-item">
+              <img src="images/IMG_Commande1.png" alt="Liste des Gâteaux" onclick="openLightbox(this.src)">
+                <h2>Liste de délices salés</h2>
+                <p>Découvrez nos spécialités salées : boureks, mini-pizzas, chaussons, quiches et bien plus ! Idéal pour vos événements ou pour se faire plaisir.</p>
+            </div>
+            <div class="carousel-item">
+                <img src="images/IMG_Commande2.png" alt="Makrout" onclick="openLightbox(this.src)">
+                <h2>Liste de délices sucrés</h2>
+                <p>Makrout, baklawa, kalb el louz, cornes de gazelle, gâteaux modernes... Régalez-vous avec nos douceurs traditionnelles et modernes faites maison.</p>
+            </div>
+          </div>
+          <div class="carousel-buttons">
+            <button onclick="moveSlide(-1)" aria-label="Précédent">⬅️</button>
+            <button onclick="moveSlide(1)" aria-label="Suivant">➡️</button>
+          </div>
+        </div>
+
+        <!-- Lightbox -->
+        <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+            <span class="lightbox-close" onclick="closeLightbox();event.stopPropagation()">&times;</span>
+            <img class="lightbox-content" id="lightbox-img" alt="Image agrandie">
+        </div>
+
+        <div class="commande-cta">
+          <h2>Comment commander ?</h2>
+          <p>
+            Pour passer commande, contactez-nous par téléphone ou WhatsApp.<br>
+            <strong>Mohammed Kerai :</strong> <a href="tel:0474113833" style="color:#cc0000;text-decoration:none;">0474 11 38 33</a><br>
+            <strong>Ou par email :</strong> <a href="mailto:aamb@outlook.be" style="color:#cc0000;text-decoration:none;">aamb@outlook.be</a>
+          </p>
+        </div>
+      </main>
+      
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="logo">
+                    <img src="https://api.iconify.design/lucide:flag.svg?color=%23cc0000" alt="Logo" class="logo-icon">
+                    <div class="logo-text">
+                        <span class="text-dark">AMICALE</span>
+                        <span class="text-green">ALGÉRIENNE</span>
+                    </div>
+                </div>
+                <p>Une association dédiée à la culture, à la solidarité et à la transmission des traditions algériennes.</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/groups/528670861963619/?ref=share"><img src="https://api.iconify.design/lucide:facebook.svg?color=white" alt="Facebook"></a>
+                    <a href="https://www.instagram.com/amicale_algerienne/"><img src="https://api.iconify.design/lucide:instagram.svg?color=white" alt="Instagram"></a>
+                    <a href="#"><img src="https://api.iconify.design/lucide:youtube.svg?color=white" alt="Youtube"></a>
+                    <a href="https://www.tiktok.com/@amicalealgerienne" target="_blank"><img src="https://api.iconify.design/ri:tiktok-fill.svg?color=white" alt="TikTok"></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Navigation</h3>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="gateaux.html">Gâteaux</a></li>
+                     <li><a href="plats.html">Plats</a></li>
+                    <li><a href="cours-arabe.html">Cours d'Arabe</a></li>
+                    <li><a href="cours-sport.html">Cours de Sport</a></li>
+                    <li><a href="historique.html">Historique</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Amicale Algérienne - Créé par Ilyes Ouzzir</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+  // Carrousel
+  let currentIndex = 0;
+  const track = document.getElementById('carouselTrack');
+  const items = document.querySelectorAll('.carousel-item');
+
+  function moveSlide(direction) {
+    const total = items.length;
+    currentIndex = (currentIndex + direction + total) % total;
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+  }
+
+  // Lightbox JS
+  function openLightbox(src) {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      lightboxImg.src = src;
+      lightbox.style.display = 'flex';
+  }
+  function closeLightbox() {
+      document.getElementById('lightbox').style.display = 'none';
+  }
+
+  // Mobile menu toggle
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      navLinks.classList.toggle('active');
+  });
+</script>
+</body>
+</html>

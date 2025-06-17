@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formation Henné</title>
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Lato', Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+      color: #333;
+    }
+    /* Nouveau header clair avec onglets visibles */
+    .main-header {
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      padding: 0.5rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-image {
+      height: 60px;
+      width: auto;
+    }
+    .logo-text span {
+      font-size: 1.5rem;
+      font-weight: bold;
+      font-family: 'El Messiri', sans-serif;
+    }
+    .text-dark {
+      color: #222;
+    }
+    .text-green {
+      color: #00cc77;
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links li a {
+      color: #cc0000;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links li a.active,
+    .nav-links li a:hover {
+      background: #cc0000;
+      color: #fff;
+    }
+    .menu-toggle { display: none; }
+    @media (max-width: 800px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .nav-links {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+      }
+    }
+    /* ...le reste du CSS inchangé... */
+    .main-gallery {
+      padding: 30px 10px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .gallery-title {
+      text-align: center;
+      color: #a0522d;
+      margin-bottom: 10px;
+      font-size: 2rem;
+      font-family: 'El Messiri', sans-serif;
+    }
+    .gallery-desc {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 1.1rem;
+      color: #555;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .gallery-item {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.07);
+      overflow: hidden;
+      text-align: center;
+      padding: 16px;
+      transition: transform 0.2s;
+    }
+    .gallery-item:hover {
+      transform: scale(1.03);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+    .gallery-item img:hover,
+    .special-item img:hover {
+      box-shadow: 0 0 0 4px #cc0000;
+    }
+    .gallery-item h3 {
+      color: #a0522d;
+      margin: 10px 0 6px;
+      font-size: 1.2rem;
+    }
+    .gallery-item p {
+      font-size: 1rem;
+      color: #555;
+      margin: 0;
+    }
+    .special-mention {
+      background: #f9f9f9;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.07);
+      padding: 30px 20px;
+      margin: 40px 0;
+      text-align: center;
+    }
+    .special-mention h2 {
+      color: #cc0000;
+      margin-bottom: 18px;
+      font-family: 'El Messiri', sans-serif;
+    }
+    .special-mention p {
+      font-size: 1.1em;
+      margin-bottom: 30px;
+    }
+    .special-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .special-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+    .special-item p {
+      margin-top: 10px;
+      font-size: 1em;
+      color: #333;
+    }
+    /* Lightbox styles */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.85);
+      justify-content: center;
+      align-items: center;
+    }
+    .lightbox-content {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      background: #fff;
+      display: block;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      color: #fff;
+      font-size: 3rem;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 1100;
+      transition: color 0.2s;
+    }
+    .lightbox-close:hover {
+      color: #00ff99;
+    }
+    footer {
+      background-color: #222;
+      color: white;
+      padding: 2rem 0 0 0;
+      margin-top: 2rem;
+    }
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .footer-section {
+      flex: 1;
+      margin: 1rem;
+      min-width: 220px;
+    }
+    .footer-section h3 {
+      color: #00ff99;
+      margin-bottom: 1rem;
+    }
+    .footer-section ul {
+      list-style: none;
+      padding: 0;
+    }
+    .footer-section ul li a {
+      color: white;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-section ul li a:hover {
+      color: #00ff99;
+    }
+    .social-links a img {
+      width: 24px;
+      margin-right: 10px;
+    }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      padding-bottom: 1rem;
+    }
+    .contact-info p {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 8px 0;
+    }
+    @media (max-width: 600px) {
+      .gallery-item img, .special-item img { height: 120px; }
+      .main-gallery { padding: 10px 2px; }
+      .footer-content { flex-direction: column; align-items: center; }
+      .footer-section { margin: 1rem 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="main-header">
+    <nav class="navbar">
+      <div class="logo">
+        <img src="images/logo.jpeg" alt="Logo Amicale Algérienne" class="logo-image">
+        <div class="logo-text">
+          <span class="text-dark">AMICALE</span>
+          <span class="text-green">ALGÉRIENNE</span>
+        </div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="gateaux.html">Gâteaux</a></li>
+        <li><a href="plats.html">Plats</a></li>
+        <li><a href="cours-arabe.html">Cours d'Arabe</a></li>
+        <li><a href="cours-sport.html">Cours de Sport</a></li>
+        <li><a href="historique.html">Historique</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="main-gallery">
+    <div class="gallery-title">Galerie de Henné</div>
+    <div class="gallery-desc">
+      Découvrez quelques-unes de nos réalisations et l'ambiance de nos formations henné.
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="images/henné1.jpeg" alt="Henné main fleurie" onclick="openLightbox(this.src)">
+        <h3>Motifs floraux</h3>
+        <p>Des motifs traditionnels et élégants pour toutes les occasions.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="images/henné2.jpeg" alt="Henné mariage" onclick="openLightbox(this.src)">
+        <h3>Henné Mariage</h3>
+        <p>Des créations raffinées pour sublimer les mariées.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="images/henné3.jpeg" alt="Henné moderne" onclick="openLightbox(this.src)">
+        <h3>Style Moderne</h3>
+        <p>Des motifs contemporains pour tous les goûts.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="images/henné.png" alt="Henné traditionnel" onclick="openLightbox(this.src)">
+        <h3>Henné Traditionnel</h3>
+        <p>Respect des techniques et du savoir-faire ancestral.</p>
+      </div>
+    </div>
+
+    <section class="special-mention">
+      <h2>Formation Henné</h2>
+      <p>
+        Participez à nos formations intensives pour apprendre les techniques traditionnelles et modernes du henné algérien.<br>
+        Que vous soyez débutant(e) ou confirmé(e), rejoignez-nous dans une ambiance conviviale et respectueuse des traditions.
+      </p>
+      <div class="special-gallery">
+        <div class="special-item">
+          <img src="images/formationhenné.png" alt="Formation Henné" onclick="openLightbox(this.src)">
+          <p>Atelier pratique et conseils personnalisés</p>
+        </div>
+        <div class="special-item">
+          <img src="images/prestahenné.png" alt="Tarifs Formation Henné" onclick="openLightbox(this.src)">
+          <p>Tarifs accessibles pour tous</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="special-mention">
+      <h2>Ambiance Traditionnelle</h2>
+      <div class="special-gallery">
+        <div class="special-item">
+          <img src="images/bougie.jpeg" alt="Bougies ambiance" onclick="openLightbox(this.src)">
+          <p>Bougies et décorations pour une immersion totale</p>
+        </div>
+        <div class="special-item">
+          <img src="images/bendir.jpeg" alt="Bendir ambiance" onclick="openLightbox(this.src)">
+          <p>Musique et instruments traditionnels</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close" onclick="closeLightbox();event.stopPropagation()">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" alt="Image agrandie">
+  </div>
+
+  <footer>
+      <div class="container">
+          <div class="footer-content">
+              <div class="footer-section">
+                  <div class="logo">
+                      <img src="https://api.iconify.design/lucide:flag.svg?color=%23cc0000" alt="Logo" class="logo-icon">
+                      <div class="logo-text">
+                          <span class="text-dark">AMICALE</span>
+                          <span class="text-green">ALGÉRIENNE</span>
+                      </div>
+                  </div>
+                  <p>Une association dédiée à la culture, à la solidarité et à la transmission des traditions algériennes.</p>
+                  <div class="social-links">
+                      <a href="https://www.facebook.com/groups/528670861963619/?ref=share"><img src="https://api.iconify.design/lucide:facebook.svg?color=white" alt="Facebook"></a>
+                      <a href="https://www.instagram.com/amicale_algerienne/"><img src="https://api.iconify.design/lucide:instagram.svg?color=white" alt="Instagram"></a>
+                      <a href="#"><img src="https://api.iconify.design/lucide:youtube.svg?color=white" alt="Youtube"></a>
+                      <a href="https://www.tiktok.com/@amicalealgerienne" target="_blank"><img src="https://api.iconify.design/ri:tiktok-fill.svg?color=white" alt="TikTok"></a>
+                  </div>
+              </div>
+
+              <div class="footer-section">
+                  <h3>Navigation</h3>
+                  <ul>
+                      <li><a href="index.html">Accueil</a></li>
+                      <li><a href="gateaux.html">Gâteaux</a></li>
+                      <li><a href="plats.html">Plats</a></li>
+                      <li><a href="cours-arabe.html">Cours d'Arabe</a></li>
+                      <li><a href="cours-sport.html">Cours de Sport</a></li>
+                      <li><a href="historique.html">Historique</a></li>
+                  </ul>
+              </div>
+
+              <div class="footer-section">
+                  <h3>Contact</h3>
+                  <div class="contact-info">
+                      <p>
+                          <img src="https://api.iconify.design/lucide:map-pin.svg?color=%23cc0000" alt="Address">
+                          Rue du Champré 411 -7300 Boussu, Belgique
+                      </p>
+                      <p>
+                          <img src="https://api.iconify.design/lucide:phone.svg?color=%23cc0000" alt="Phone">
+                          0470 53 76 53
+                      </p>
+                      <p>
+                          <img src="https://api.iconify.design/lucide:phone.svg?color=%23cc0000" alt="Phone">
+                          0474 11 38 33 ( N° de Mohammed Kerai)
+                      </p>
+                      <p>
+                          <img src="https://api.iconify.design/lucide:mail.svg?color=%23cc0000" alt="Email">
+                          aamb@outlook.be
+                      </p>
+                  </div>
+              </div>
+          </div>
+
+          <div class="footer-bottom">
+              <p>&copy; 2025 Amicale Algérienne - Créé par Ilyes Ouzzir</p>
+          </div>
+      </div>
+  </footer>
+  <script>
+    function openLightbox(src) {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      lightboxImg.src = src;
+      lightbox.style.display = 'flex';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

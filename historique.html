@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historique - Amicale Algérienne de Boussu</title>
+    <meta name="description" content="Découvrez l'histoire de l'Amicale Algérienne, engagée dans la promotion de la culture et le renforcement des liens sociaux depuis 1998.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Lightbox styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+        }
+        .lightbox-content {
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+            background: #fff;
+            display: block;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: #fff;
+            font-size: 3rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1100;
+            transition: color 0.2s;
+        }
+        .lightbox-close:hover {
+            color: #00ff99;
+        }
+        .service-image img {
+            cursor: pointer;
+            transition: box-shadow 0.2s;
+        }
+        .service-image img:hover {
+            box-shadow: 0 0 0 4px #cc0000;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+               <div class="logo-text" style="display: flex; align-items: center; gap: 10px;">
+                <img src="images/logo.jpeg" alt="Logo Amicale Algérienne" class="logo-image" style="height: 60px; width: auto;">
+                <div>
+                <span class="text-dark">AMICALE</span>
+                <span class="text-green">ALGÉRIENNE</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="gateaux.html">Gâteaux</a></li>
+                 <li><a href="plats.html">Plats</a></li>
+                <li><a href="cours-arabe.html">Cours d'Arabe</a></li>
+                <li><a href="cours-sport.html">Cours de Sport</a></li>
+                <li><a href="historique.html" class="active">Historique</a></li>
+            </ul>
+            <button class="menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/historique2.png');">
+            <div class="hero-content">
+                <h1>Historique de l'Amicale Algérienne</h1>
+                <p>Depuis sa fondation en 1998, l'Amicale Algérienne œuvre pour renforcer les liens sociaux et préserver la culture algérienne dans la région.</p>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <section class="services" style="padding-top: 5rem;">
+            <div class="container">
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="images/historique.png" alt="Histoire de l'Amicale Algérienne" onclick="openLightbox(this.src)">
+                    </div>
+                    <div class="service-content">
+                        <h2>Une ASBL engagée depuis 1998</h2>
+                        <p>Fondée par un groupe de passionnés, l'Amicale Algérienne œuvre depuis plus de 25 ans pour renforcer les liens sociaux, transmettre la culture algérienne et organiser des événements fédérateurs dans la région de Boussu.</p>
+                        <p>Notre association s'engage à offrir une plateforme de rencontres et d'échanges culturels, en mettant en valeur les traditions et les valeurs de l'Algérie, tout en créant un espace d'inclusion et de solidarité.</p>
+                        <p>Nous organisons régulièrement des événements comme des ateliers culinaires, des matchs de football, des conférences et des soirées culturelles pour rassembler les membres de la communauté.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox -->
+        <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+            <span class="lightbox-close" onclick="closeLightbox();event.stopPropagation()">&times;</span>
+            <img class="lightbox-content" id="lightbox-img" alt="Image agrandie">
+        </div>
+
+       <section class="cta">
+    <div class="container">
+        <h2>Rejoignez-Nous</h2>
+        <p>Devenez membre de l'Amicale Algérienne et participez à nos événements pour célébrer ensemble notre culture.</p>
+        <div class="button-group">
+            <a href="https://www.facebook.com/groups/528670861963619/?ref=share" class="btn btn-primary" target="_blank" rel="noopener">Adhérer à l'Amicale</a>
+        </div>
+    </div>
+</section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <img src="https://api.iconify.design/lucide:flag.svg?color=%23cc0000" alt="Logo" class="logo-icon">
+                        <div class="logo-text">
+                            <span class="text-dark">AMICALE</span>
+                            <span class="text-green">ALGÉRIENNE</span>
+                        </div>
+                    </div>
+                    <p>Une association dédiée à la culture, à la solidarité et à la transmission des traditions algériennes.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/groups/528670861963619/?ref=share"><img src="https://api.iconify.design/lucide:facebook.svg?color=white" alt="Facebook"></a>
+                        <a href="https://www.instagram.com/amicale_algerienne/"><img src="https://api.iconify.design/lucide:instagram.svg?color=white" alt="Instagram"></a>
+                        <a href="#"><img src="https://api.iconify.design/lucide:youtube.svg?color=white" alt="Youtube"></a>
+                        <a href="https://www.tiktok.com/@amicalealgerienne" target="_blank"><img src="https://api.iconify.design/ri:tiktok-fill.svg?color=white" alt="TikTok"></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="gateaux.html">Gâteaux</a></li>
+                         <li><a href="plats.html">Plats</a></li>
+                        <li><a href="cours-arabe.html">Cours d'Arabe</a></li>
+                        <li><a href="cours-sport.html">Cours de Sport</a></li>
+                        <li><a href="historique.html">Historique</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Amicale Algérienne - Créé par Ilyes Ouzzir</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Lightbox JS
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = src;
+            lightbox.style.display = 'flex';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

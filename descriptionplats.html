@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plats traditionnels algériens</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f8f8f8;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 30px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 40px;
+    }
+
+    .logo-text span {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .text-dark {
+      color: green;
+    }
+
+    .text-green {
+      color: #00ff99;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links li a {
+      color: black;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .nav-links li a.active {
+      text-decoration: underline;
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    .gallery {
+      padding: 20px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.03);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+
+    .gallery-item img:hover {
+      box-shadow: 0 0 0 4px #cc0000;
+    }
+
+    .gallery-item h3 {
+      margin: 10px;
+      color: #006400;
+    }
+
+    .gallery-item p {
+      margin: 0 10px 10px;
+      font-size: 0.95em;
+    }
+
+    /* Lightbox styles */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.85);
+      justify-content: center;
+      align-items: center;
+    }
+    .lightbox-content {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      background: #fff;
+      display: block;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      color: #fff;
+      font-size: 3rem;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 1100;
+      transition: color 0.2s;
+    }
+    .lightbox-close:hover {
+      color: #00ff99;
+    }
+
+    footer {
+      background-color: #222;
+      color: white;
+      padding: 30px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 30px;
+      padding: 0 20px;
+    }
+
+    .footer-section h3 {
+      color: #00ff99;
+    }
+
+    .footer-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-section ul li a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .contact-info p {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+    }
+
+    .social-links a img {
+      width: 24px;
+      margin-right: 10px;
+    }
+
+    /* Media query for tablets and smaller screens */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .footer-section {
+        margin-bottom: 20px;
+      }
+    }
+
+    /* Media query for mobile screens */
+    @media (max-width: 480px) {
+      header {
+        display: none;
+      }
+
+      .gallery-item img {
+        height: 150px;
+      }
+
+      .gallery-item h3 {
+        font-size: 1em;
+      }
+
+      .gallery-item p {
+        font-size: 0.85em;
+      }
+
+      .footer-content {
+        gap: 15px;
+      }
+
+      .footer-bottom {
+        font-size: 0.85em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <div class="logo-text" style="display: flex; align-items: center; gap: 10px;">
+          <img src="images/logo.jpeg" alt="Logo Amicale Algérienne" class="logo-image" style="height: 60px; width: auto;">
+          <div>
+            <span class="text-dark">AMICALE</span>
+            <span class="text-green">ALGÉRIENNE</span>
+          </div>
+        </div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="gateaux.html">Gâteaux</a></li>
+        <li><a href="plats.html" class="active">Plats</a></li>
+        <li><a href="cours-arabe.html">Cours d'Arabe</a></li>
+        <li><a href="cours-sport.html">Cours de Sport</a></li>
+        <li><a href="historique.html">Historique</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="gallery">
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="images/bastillapoisson.jpeg" alt="Bastilla Poisson" onclick="openLightbox(this.src)">
+        <h3>Bastilla Poisson</h3>
+        <p>Feuilleté croustillant garni de poisson, vermicelles, fruits de mer et épices douces.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="images/msemens.jpeg" alt="Msemens" onclick="openLightbox(this.src)">
+        <h3>Msemens</h3>
+        <p>Crêpes feuilletées, servies natures ou avec du miel, idéales pour le petit déjeuner.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="images/msemensfarcis.jpeg" alt="Msemens Farcis" onclick="openLightbox(this.src)">
+        <h3>Msemens Farcis</h3>
+        <p>Crêpes garnies d’un mélange de légumes, épices et viande hachée.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="images/harcha.jpeg" alt="Harcha" onclick="openLightbox(this.src)">
+        <h3>Harcha</h3>
+        <p>Galette de semoule croustillante, souvent servie avec du fromage ou de la confiture.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="images/harchalégume.jpeg" alt="Harcha Légumes" onclick="openLightbox(this.src)">
+        <h3>Harcha Légumes</h3>
+        <p>Version salée de la harcha, garnie de légumes mijotés.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="images/minipizza.jpeg" alt="Mini Pizza" onclick="openLightbox(this.src)">
+        <h3>Mini Pizza</h3>
+        <p>Petites bouchées moelleuses garnies de sauce tomate, légumes et fromage.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="images/painfour.jpeg" alt="Pain au Four" onclick="openLightbox(this.src)">
+        <h3>Pain au Four</h3>
+        <p>Pain traditionnel algérien moelleux, idéal avec les plats en sauce.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="images/seffa.jpeg" alt="Seffa" onclick="openLightbox(this.src)">
+        <h3>Seffa</h3>
+        <p>Vermicelles ou couscous sucré, parfumé à la cannelle et décoré de fruits secs.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="images/couscous.jpeg" alt="Couscous" onclick="openLightbox(this.src)">
+        <h3>Couscous</h3>
+        <p>Le plat emblématique à base de semoule, légumes variés, pois chiches et viande.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="images/tajines.jpeg" alt="Tajines" onclick="openLightbox(this.src)">
+        <h3>Tajines</h3>
+        <p>Plat mijoté de viande ou de poulet avec légumes, olives ou pruneaux, selon les variantes.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="images/tajinesviandes.jpeg" alt="Tajine Viande aux pruneaux" onclick="openLightbox(this.src)">
+        <h3>Tajine aux pruneaux</h3>
+        <p>Agneau mijoté avec des pruneaux, amandes grillées et cannelle, sucré-salé raffiné.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close" onclick="closeLightbox();event.stopPropagation()">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" alt="Image agrandie">
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <div class="logo">
+          <img src="https://api.iconify.design/lucide:flag.svg?color=%23ffffff" alt="Logo" class="logo-icon">
+          <div class="logo-text">
+            <span class="text-dark">AMICALE</span>
+            <span class="text-green">ALGÉRIENNE</span>
+          </div>
+        </div>
+        <p>Une association dédiée à la culture, à la solidarité et à la transmission des traditions algériennes.</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/groups/528670861963619/?ref=share"><img src="https://api.iconify.design/lucide:facebook.svg?color=white" alt="Facebook"></a>
+          <a href="https://www.instagram.com/amicale_algerienne/"><img src="https://api.iconify.design/lucide:instagram.svg?color=white" alt="Instagram"></a>
+          <a href="#"><img src="https://api.iconify.design/lucide:youtube.svg?color=white" alt="Youtube"></a>
+          <a href="https://www.tiktok.com/@amicalealgerienne" target="_blank"><img src="https://api.iconify.design/ri:tiktok-fill.svg?color=white" alt="TikTok"></a>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="gateaux.html">Gâteaux</a></li>
+          <li><a href="plats.html" class="active">Plats</a></li>
+          <li><a href="cours-arabe.html">Cours d'Arabe</a></li>
+          <li><a href="cours-sport.html">Cours de Sport</a></li>
+          <li><a href="historique.html">Historique</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>Contact</h3>
+        <div class="contact-info">
+          <p><img src="https://api.iconify.design/lucide:map-pin.svg?color=%23cc0000"> Rue du Champré 411 - 7300 Boussu, Belgique</p>
+          <p><img src="https://api.iconify.design/lucide:phone.svg?color=%23cc0000"> 0470 53 76 53</p>
+          <p><img src="https://api.iconify.design/lucide:phone.svg?color=%23cc0000"> 0474 11 38 33 (Mohammed Kerai)</p>
+          <p><img src="https://api.iconify.design/lucide:mail.svg?color=%23cc0000"> aamb@outlook.be</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Amicale Algérienne - Créé par Ilyes Ouzzir</p>
+    </div>
+  </footer>
+
+  <script>
+    function openLightbox(src) {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      lightboxImg.src = src;
+      lightbox.style.display = 'flex';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

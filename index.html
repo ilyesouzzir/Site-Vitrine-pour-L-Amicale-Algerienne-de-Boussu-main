@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amicale Algérienne de Boussu</title>
+    <meta name="description" content="Association culturelle dédiée à la promotion et au partage de la culture algérienne à Boussu, Belgique.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Lightbox styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+        }
+        .lightbox-content {
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+            background: #fff;
+            display: block;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: #fff;
+            font-size: 3rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1100;
+            transition: color 0.2s;
+        }
+        .lightbox-close:hover {
+            color: #00ff99;
+        }
+        .service-image img,
+        .event-image img {
+            cursor: pointer;
+            transition: box-shadow 0.2s;
+        }
+        .service-image img:hover,
+        .event-image img:hover {
+            box-shadow: 0 0 0 4px #cc0000;
+        }
+        /* Testimonials Section Styles */
+.testimonials {
+    background: linear-gradient(135deg, #f8fafc 60%, #e0f7ef 100%);
+    padding: 4rem 0 3rem 0;
+    margin-top: 3rem;
+}
+.testimonials .container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+.testimonials h2 {
+    font-family: 'El Messiri', serif;
+    font-size: 2.2rem;
+    color: #1b3a2f;
+    margin-bottom: 2.5rem;
+    letter-spacing: 1px;
+}
+.testimonial-card {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    margin: 1.5rem auto;
+    padding: 2rem 1.5rem 1.5rem 1.5rem;
+    max-width: 500px;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.testimonial-card:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.13);
+}
+.testimonial-card p {
+    font-size: 1.15rem;
+    color: #2d3e3f;
+    margin-bottom: 1.2rem;
+    font-style: italic;
+    line-height: 1.6;
+}
+.testimonial-author {
+    font-size: 1rem;
+    color: #009966;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-top: 0.5rem;
+}
+@media (max-width: 600px) {
+    .testimonials {
+        padding: 2rem 0 1.5rem 0;
+    }
+    .testimonial-card {
+        padding: 1.2rem 0.7rem 1rem 0.7rem;
+    }
+    .testimonials h2 {
+        font-size: 1.3rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+               <div class="logo-text" style="display: flex; align-items: center; gap: 10px;">
+                <img src="images/logo.jpeg" alt="Logo Amicale Algérienne" class="logo-image" style="height: 60px; width: auto;">
+                <div>
+                <span class="text-dark">AMICALE</span>
+                <span class="text-green">ALGÉRIENNE</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="gateaux.html" class="active">Gâteaux</a></li>
+                 <li><a href="plats.html">Plats</a></li>
+                <li><a href="cours-arabe.html">Cours d'Arabe</a></li>
+                <li><a href="cours-sport.html">Cours de Sport</a></li>
+                <li><a href="historique.html">Historique</a></li>
+            </ul>
+            <button class="menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Bienvenue à l'Amicale Algérienne de Boussu</h1>
+                <p>Une association dédiée à la culture, à la solidarité et à la transmission des traditions algériennes</p>
+                <div class="button-group">
+                    <a href="historique.html" class="btn btn-primary">Nous Découvrir</a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <a href="#services" class="scroll-down">
+                    <img src="https://api.iconify.design/lucide:chevron-down.svg?color=white" alt="Scroll down">
+                </a>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Nos Services</h2>
+                    <p>Découvrez toutes les activités proposées par notre association pour promouvoir la culture algérienne.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="images/gateau.jpg" alt="Gâteaux traditionnels" onclick="openLightbox(this.src)">
+                    </div>
+                    <div class="service-content">
+                        <h3>Nos Délicieux Gâteaux Traditionnels</h3>
+                        <p>Nous préparons chaque semaine des douceurs telles que les makrout, baklawa, kalb el louz et bien plus.</p>
+                        <ul class="service-points">
+                            <li>Ingrédients de qualité et recettes maison</li>
+                            <li>Préparés avec amour par nos membres bénévoles</li>
+                        </ul>
+                        <a href="gateaux.html" class="btn btn-primary">En Savoir Plus</a>
+                    </div>
+                </div>
+
+                <div class="service-card reverse">
+                    <div class="service-image">
+                        <img src="images/bourek.jpeg" alt="Plats" onclick="openLightbox(this.src)">
+                    </div>
+                    <div class="service-content">
+                        <h3>Plats</h3>
+                         <ul class="service-points">
+                          <p>Des plats traditionnels comme le couscous, la chorba ou les boureks sont cuisinés lors d’événements communautaires et sont disponibles à la vente.</p>
+                        </ul>
+                        <a href="plats.html" class="btn btn-primary">En Savoir Plus</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="images/arabe.jpg" alt="Cours d'arabe" onclick="openLightbox(this.src)">
+                    </div>
+                    <div class="service-content">
+                        <h3>Apprenez la langue arabe avec nous</h3>
+                        <p>Des cours adaptés à tous les âges, pour découvrir ou approfondir l'arabe littéraire et dialectal dans une ambiance conviviale.</p>
+                        <a href="cours-arabe.html" class="btn btn-primary">En Savoir Plus</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quote Section -->
+        <section class="quote">
+            <div class="container">
+                <blockquote>
+                    "La culture, c'est le lien vivant entre les générations."
+                </blockquote>
+            </div>
+        </section>
+
+       <!-- Testimonials Section -->
+<section class="testimonials">
+    <div class="container">
+        <!-- Section Header: Title and Subtitle -->
+        <div class="section-header">
+            <h2>Témoignages</h2>
+            <p>Ce que nos membres et visiteurs disent de nous</p>
+        </div>
+        <!-- Testimonial Slider: You can add more testimonial-card divs for more comments -->
+        <div class="testimonial-slider">
+            <!-- Single Testimonial Card -->
+            <div class="testimonial-card">
+                <!-- Quote Icon -->
+                <div class="quote-icon">
+                    <img src="https://api.iconify.design/lucide:quote.svg?color=%23cc0000" alt="Quote">
+                </div>
+                <!-- Testimonial Text -->
+                <p>Les cours d'arabe ont permis à mes enfants de se connecter avec leur héritage culturel d'une manière que je n'aurais jamais imaginée.</p>
+                <!-- Author Info -->
+                <div class="testimonial-author">
+                    <h4>Farida M.</h4>
+                    <p>Parent d'élèves</p>
+                </div>
+            </div>
+            <!-- Another Testimonial Card -->
+            <div class="testimonial-card">
+                <div class="quote-icon">
+                    <img src="https://api.iconify.design/lucide:quote.svg?color=%23cc0000" alt="Quote">
+                </div>
+                <p>Une ambiance chaleureuse et des plats délicieux, on se sent comme à la maison !</p>
+                <div class="testimonial-author">
+                    <h4>Yacine B.</h4>
+                    <p>Membre</p>
+                </div>
+            </div>
+            <!-- Another Testimonial Card -->
+            <div class="testimonial-card">
+                <div class="quote-icon">
+                    <img src="https://api.iconify.design/lucide:quote.svg?color=%23cc0000" alt="Quote">
+                </div>
+                <p>Les événements organisés par l'Amicale sont toujours conviviaux et enrichissants pour toute la famille.</p>
+                <div class="testimonial-author">
+                    <h4>Sonia L.</h4>
+                    <p>Visiteuse</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <div class="service-card">
+            <div class="service-image">
+                <img src="images/henné.png" alt="Formation Henné" onclick="openLightbox(this.src)">
+            </div>
+            <div class="service-content">
+                <h3>Découvrez l'Art du Henné</h3>
+                <p>Participez à nos formations pour apprendre les techniques traditionnelles du henné, de la préparation à l'application, dans une ambiance conviviale et créative.</p>
+                <a href="formation-henne.html" class="btn btn-primary">En Savoir Plus</a>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <section class="cta">
+            <div class="container">
+                <h2>Faites un Don</h2>
+                <p>Aidez-nous à soutenir nos projets et à promouvoir la culture algérienne. Votre contribution fait une réelle différence.</p>
+                <div class="button-group">
+                    <a href="page-dons.html" class="btn btn-primary">Faire un Don</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close" onclick="closeLightbox();event.stopPropagation()">&times;</span>
+        <img class="lightbox-content" id="lightbox-img" alt="Image agrandie">
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <img src="https://api.iconify.design/lucide:flag.svg?color=%23cc0000" alt="Logo" class="logo-icon">
+                        <div class="logo-text">
+                            <span class="text-dark">AMICALE</span>
+                            <span class="text-green">ALGÉRIENNE</span>
+                        </div>
+                    </div>
+                    <p>Une association dédiée à la culture, à la solidarité et à la transmission des traditions algériennes.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/groups/528670861963619/?ref=share"><img src="https://api.iconify.design/lucide:facebook.svg?color=white" alt="Facebook"></a>
+                        <a href="https://www.instagram.com/amicale_algerienne/"><img src="https://api.iconify.design/lucide:instagram.svg?color=white" alt="Instagram"></a>
+                        <a href="#"><img src="https://api.iconify.design/lucide:youtube.svg?color=white" alt="Youtube"></a>
+                        <a href="https://www.tiktok.com/@amicalealgerienne" target="_blank"><img src="https://api.iconify.design/ri:tiktok-fill.svg?color=white" alt="TikTok"></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="#" class="active">Accueil</a></li>
+                        <li><a href="gateaux.html">Gâteaux</a></li>
+                        <li><a href="plats.html">Plats</a></li>
+                        <li><a href="cours-arabe.html">Cours d'Arabe</a></li>
+                        <li><a href="cours-sport.html">Cours de Sport</a></li>
+                        <li><a href="historique.html">Historique</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <div class="contact-info">
+                        <p>
+                            <img src="https://api.iconify.design/lucide:map-pin.svg?color=%23cc0000" alt="Address">
+                            Rue du Champré 411 -7300 Boussu, Belgique
+                        </p>
+                        <p>
+                            <img src="https://api.iconify.design/lucide:phone.svg?color=%23cc0000" alt="Phone">
+                            0470 53 76 53
+                        </p>
+                        <p>
+                            <img src="https://api.iconify.design/lucide:phone.svg?color=%23cc0000" alt="Phone">
+                        0474 11 38 33 ( N° de Mohammed Kerai)
+                        </p>
+                        <p>
+                            <img src="https://api.iconify.design/lucide:mail.svg?color=%23cc0000" alt="Email">
+                           aamb@outlook.be
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Amicale Algérienne - Créé par Ilyes Ouzzir</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Lightbox JS
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = src;
+            lightbox.style.display = 'flex';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
