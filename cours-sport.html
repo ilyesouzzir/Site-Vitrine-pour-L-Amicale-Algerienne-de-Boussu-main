@@ -233,5 +233,27 @@
             document.getElementById('lightbox').style.display = 'none';
         }
     </script>
+    <!-- Bouton de traduction en arabe -->
+<div id="google_translate_element" style="position: fixed; bottom: 30px; right: 30px; z-index: 2000;"></div>
+<button id="translate-btn" style="position: fixed; bottom: 30px; right: 30px; z-index: 2100; background: #cc0000; color: #fff; border: none; border-radius: 50px; padding: 12px 22px; font-size: 1rem; cursor: pointer;">
+    🇩🇿 عربي
+</button>
+<script type="text/javascript">
+    // Affiche le widget Google Translate au clic
+    document.getElementById('translate-btn').onclick = function() {
+        document.getElementById('google_translate_element').style.display = 'block';
+        this.style.display = 'none';
+    };
+    // Charge Google Translate
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'fr',
+            includedLanguages: 'ar',
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 'google_translate_element');
+        document.getElementById('google_translate_element').style.display = 'none';
+    }
+</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
